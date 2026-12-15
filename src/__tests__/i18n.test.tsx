@@ -38,7 +38,7 @@ describe('dictionnaires', () => {
   })
 
   test('getMessages gère les variantes et l’inconnu', () => {
-    expect(getMessages('fr-CA')).toEqual(MESSAGES.fr)
+    expect(getMessages('fr-FR')).toEqual(MESSAGES.fr)
     expect(getMessages('zh_Hans')).toEqual(MESSAGES.zh)
     expect(getMessages('xx')).toEqual(MESSAGES.en)
     expect(getMessages()).toEqual(MESSAGES.en)

@@ -64,7 +64,7 @@ isRtl('ar')                                // true
 ```
 
 Locales embarquées : `ar`, `de`, `en`, `es`, `fr`, `ja`, `ko`, `zh`.
-`resolveLocale('fr-CA')` retombe sur `fr`, une locale inconnue sur `en`.
+`resolveLocale('fr-FR')` retombe sur `fr`, une locale inconnue sur `en`.
 Les libellés viennent d'`Intl` : aucun dictionnaire de jours/mois à maintenir.
 
 ## i18n
@@ -87,7 +87,7 @@ const t = useTranslator() // anglais hors provider
 ```
 
 Ordre de résolution : surcharges → dictionnaire de la locale → anglais → clé.
-`getMessages('fr-CA')` retombe sur `fr`, une locale inconnue sur `en`.
+`getMessages('fr-FR')` retombe sur `fr`, une locale inconnue sur `en`.
 `messageKeys` liste les clés communes (`day`, `week`, `month`, `timeline`,
 `agenda`, `today`, `next`, `previous`, jours de la semaine, `search`, `allDay`,
 `noEvents`, `more`).

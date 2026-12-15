@@ -21,7 +21,7 @@ const LOCALES: Record<LocaleCode, Locale> = {
   de: { code: 'de', intl: 'de', dir: 'ltr' },
   en: { code: 'en', intl: 'en', dir: 'ltr' },
   es: { code: 'es', intl: 'es', dir: 'ltr' },
-  fr: { code: 'fr', intl: 'fr', dir: 'ltr' },
+  fr: { code: 'fr', intl: 'fr-FR', dir: 'ltr' },
   ja: { code: 'ja', intl: 'ja', dir: 'ltr' },
   ko: { code: 'ko', intl: 'ko', dir: 'ltr' },
   zh: { code: 'zh', intl: 'zh', dir: 'ltr' }
@@ -34,7 +34,8 @@ export const defaultLocale: Locale = LOCALES.en
 /**
  * Normalise un code de langue et retombe sur l'anglais.
  *
- * Accepte `fr-CA`, `zh_Hans`, `FR`… : seule la langue de base est retenue, ce
+ * Accepte `fr-FR`, `fr-CA`, `zh_Hans`, `FR`… : seule la langue de base est
+ * retenue, ce
  * qui évite d'embarquer un dictionnaire par variante régionale.
  */
 export function resolveLocale(code?: string): Locale {

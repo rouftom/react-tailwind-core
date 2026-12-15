@@ -100,10 +100,12 @@ describe('semaines et grille du mois', () => {
 
 describe('locales', () => {
   test('résout les variantes régionales et retombe sur l’anglais', () => {
-    expect(resolveLocale('fr-CA').code).toBe('fr')
+    expect(resolveLocale('fr-FR').code).toBe('fr')
     expect(resolveLocale('ZH_hans').code).toBe('zh')
     expect(resolveLocale('xx').code).toBe('en')
     expect(resolveLocale().code).toBe('en')
+    // Le français est formaté en fr-FR (pas en fr générique).
+    expect(resolveLocale('fr').intl).toBe('fr-FR')
   })
 
   test('détecte le sens d’écriture', () => {
