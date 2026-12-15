@@ -58,14 +58,18 @@ export function createTranslator(
   }
 }
 
-/**
- * Traducteur courant. Le défaut anglais permet de monter un composant isolé
- * (test, storybook) sans provider.
- */
-export const TranslatorContext = createContext<Translator>(
-  createTranslator('en')
-)
+const fallbackTranslator = createTranslator('en')
 
+/**
+ * Traducteur fourni par l'application.
+ *
+ * La valeur par défaut est `null` (et non un traducteur anglais) pour qu'un
+ * composant puisse savoir s'il est sous provider : sinon il ne pourrait pas
+ * déduire un traducteur de sa propre prop `locale` quand il est monté seul.
+ */
+export const TranslatorContext = createContext<Translator | null>(null)
+
+/** Traducteur courant, anglais hors provider. */
 export function useTranslator(): Translator {
-  return useContext(TranslatorContext)
+  return useContext(TranslatorContext) ?? fallbackTranslator
 }

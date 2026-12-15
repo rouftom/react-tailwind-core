@@ -32,6 +32,8 @@ export interface CommonMessages {
   noEvents: string
   /** Libellé du « +n » quand une cellule mois contient trop d'événements. */
   more: string
+  /** Ligne des événements sans `groupLabel` ni `user` (timeline). */
+  ungrouped: string
 }
 
 export const MESSAGES: Record<LocaleCode, CommonMessages> = {
@@ -54,7 +56,8 @@ export const MESSAGES: Record<LocaleCode, CommonMessages> = {
     search: 'بحث',
     allDay: 'طوال اليوم',
     noEvents: 'لا توجد أحداث',
-    more: 'المزيد'
+    more: 'المزيد',
+    ungrouped: 'غير معيّن'
   },
   de: {
     day: 'Tag',
@@ -75,7 +78,8 @@ export const MESSAGES: Record<LocaleCode, CommonMessages> = {
     search: 'Suchen…',
     allDay: 'Ganztägig',
     noEvents: 'Keine Termine',
-    more: 'Mehr'
+    more: 'Mehr',
+    ungrouped: 'Nicht zugewiesen'
   },
   en: {
     day: 'Day',
@@ -96,7 +100,8 @@ export const MESSAGES: Record<LocaleCode, CommonMessages> = {
     search: 'Search…',
     allDay: 'All day',
     noEvents: 'No events',
-    more: 'More'
+    more: 'More',
+    ungrouped: 'Unassigned'
   },
   es: {
     day: 'Día',
@@ -117,7 +122,8 @@ export const MESSAGES: Record<LocaleCode, CommonMessages> = {
     search: 'Buscar…',
     allDay: 'Todo el día',
     noEvents: 'Sin eventos',
-    more: 'Más'
+    more: 'Más',
+    ungrouped: 'Sin asignar'
   },
   fr: {
     day: 'Jour',
@@ -138,7 +144,8 @@ export const MESSAGES: Record<LocaleCode, CommonMessages> = {
     search: 'Chercher…',
     allDay: 'Journée entière',
     noEvents: 'Aucun événement',
-    more: 'Plus'
+    more: 'Plus',
+    ungrouped: 'Non assigné'
   },
   ja: {
     day: '日',
@@ -159,7 +166,8 @@ export const MESSAGES: Record<LocaleCode, CommonMessages> = {
     search: '検索…',
     allDay: '終日',
     noEvents: '予定なし',
-    more: 'もっと見る'
+    more: 'もっと見る',
+    ungrouped: '未割り当て'
   },
   ko: {
     day: '일',
@@ -180,7 +188,8 @@ export const MESSAGES: Record<LocaleCode, CommonMessages> = {
     search: '검색…',
     allDay: '종일',
     noEvents: '일정 없음',
-    more: '더 보기'
+    more: '더 보기',
+    ungrouped: '미지정'
   },
   zh: {
     day: '日',
@@ -201,7 +210,8 @@ export const MESSAGES: Record<LocaleCode, CommonMessages> = {
     search: '搜索…',
     allDay: '全天',
     noEvents: '无事件',
-    more: '更多'
+    more: '更多',
+    ungrouped: '未分配'
   }
 }
 
