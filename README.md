@@ -66,3 +66,32 @@ isRtl('ar')                                // true
 Locales embarquées : `ar`, `de`, `en`, `es`, `fr`, `ja`, `ko`, `zh`.
 `resolveLocale('fr-CA')` retombe sur `fr`, une locale inconnue sur `en`.
 Les libellés viennent d'`Intl` : aucun dictionnaire de jours/mois à maintenir.
+
+## i18n
+
+Dictionnaires embarqués pour 8 langues (`ar`, `de`, `en`, `es`, `fr`, `ja`,
+`ko`, `zh`) et un traducteur minimal, sans dépendance :
+
+```tsx
+import { createTranslator, TranslatorContext, useTranslator } from '@rouftomb/core'
+
+const t = createTranslator('fr', { today: 'Maintenant' })
+
+t('month')            // 'Mois'
+t('absent.key')       // 'absent.key' (repli sur la clé brute)
+
+<TranslatorContext.Provider value={t}>…</TranslatorContext.Provider>
+
+// Dans un composant :
+const t = useTranslator() // anglais hors provider
+```
+
+Ordre de résolution : surcharges → dictionnaire de la locale → anglais → clé.
+`getMessages('fr-CA')` retombe sur `fr`, une locale inconnue sur `en`.
+`messageKeys` liste les clés communes (`day`, `week`, `month`, `timeline`,
+`agenda`, `today`, `next`, `previous`, jours de la semaine, `search`, `allDay`,
+`noEvents`, `more`).
+
+Les libellés de jours et de mois ne sont **pas** dans les dictionnaires : ils
+viennent d'`Intl` (`getWeekdayNames`, `getMonthNames`) et suivent la locale
+gratuitement.

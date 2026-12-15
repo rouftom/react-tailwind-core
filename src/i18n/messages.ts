@@ -1,0 +1,212 @@
+import type { LocaleCode } from '../date/locales'
+
+/**
+ * Libellés communs aux composants de calendrier des deux gammes.
+ *
+ * Source unique : la gamme Tailwind et la gamme MUI consomment ces
+ * dictionnaires, ce qui évite deux copies à maintenir (et les traductions
+ * divergentes qui vont avec). Un composant peut toujours surcharger une clé via
+ * `createTranslator(locale, overrides)`.
+ */
+export interface CommonMessages {
+  day: string
+  week: string
+  month: string
+  timeline: string
+  agenda: string
+  today: string
+  next: string
+  previous: string
+  mon: string
+  tue: string
+  wed: string
+  thu: string
+  fri: string
+  sat: string
+  sun: string
+  search: string
+  allDay: string
+  noEvents: string
+  /** Libellé du « +n » quand une cellule mois contient trop d'événements. */
+  more: string
+}
+
+export const MESSAGES: Record<LocaleCode, CommonMessages> = {
+  ar: {
+    day: 'يوم',
+    week: 'أسبوع',
+    month: 'شهر',
+    timeline: 'الجدول الزمني',
+    agenda: 'جدول الأعمال',
+    today: 'اليوم',
+    next: 'التالي',
+    previous: 'السابق',
+    mon: 'الإثنين',
+    tue: 'الثلاثاء',
+    wed: 'الأربعاء',
+    thu: 'الخميس',
+    fri: 'الجمعة',
+    sat: 'السبت',
+    sun: 'الأحد',
+    search: 'بحث',
+    allDay: 'طوال اليوم',
+    noEvents: 'لا توجد أحداث',
+    more: 'المزيد'
+  },
+  de: {
+    day: 'Tag',
+    week: 'Woche',
+    month: 'Monat',
+    timeline: 'Zeitleiste',
+    agenda: 'Agenda',
+    today: 'Heute',
+    next: 'Weiter',
+    previous: 'Zurück',
+    mon: 'Mo',
+    tue: 'Di',
+    wed: 'Mi',
+    thu: 'Do',
+    fri: 'Fr',
+    sat: 'Sa',
+    sun: 'So',
+    search: 'Suchen…',
+    allDay: 'Ganztägig',
+    noEvents: 'Keine Termine',
+    more: 'Mehr'
+  },
+  en: {
+    day: 'Day',
+    week: 'Week',
+    month: 'Month',
+    timeline: 'Timeline',
+    agenda: 'Agenda',
+    today: 'Today',
+    next: 'Next',
+    previous: 'Previous',
+    mon: 'Mon',
+    tue: 'Tue',
+    wed: 'Wed',
+    thu: 'Thu',
+    fri: 'Fri',
+    sat: 'Sat',
+    sun: 'Sun',
+    search: 'Search…',
+    allDay: 'All day',
+    noEvents: 'No events',
+    more: 'More'
+  },
+  es: {
+    day: 'Día',
+    week: 'Semana',
+    month: 'Mes',
+    timeline: 'Cronología',
+    agenda: 'Agenda',
+    today: 'Hoy',
+    next: 'Siguiente',
+    previous: 'Anterior',
+    mon: 'Lun',
+    tue: 'Mar',
+    wed: 'Mié',
+    thu: 'Jue',
+    fri: 'Vie',
+    sat: 'Sáb',
+    sun: 'Dom',
+    search: 'Buscar…',
+    allDay: 'Todo el día',
+    noEvents: 'Sin eventos',
+    more: 'Más'
+  },
+  fr: {
+    day: 'Jour',
+    week: 'Semaine',
+    month: 'Mois',
+    timeline: 'Chronologie',
+    agenda: 'Agenda',
+    today: "Aujourd'hui",
+    next: 'Suivant',
+    previous: 'Précédent',
+    mon: 'Lun',
+    tue: 'Mar',
+    wed: 'Mer',
+    thu: 'Jeu',
+    fri: 'Ven',
+    sat: 'Sam',
+    sun: 'Dim',
+    search: 'Chercher…',
+    allDay: 'Journée entière',
+    noEvents: 'Aucun événement',
+    more: 'Plus'
+  },
+  ja: {
+    day: '日',
+    week: '週',
+    month: '月',
+    timeline: 'タイムライン',
+    agenda: '予定一覧',
+    today: '今日',
+    next: '次へ',
+    previous: '前へ',
+    mon: '月',
+    tue: '火',
+    wed: '水',
+    thu: '木',
+    fri: '金',
+    sat: '土',
+    sun: '日',
+    search: '検索…',
+    allDay: '終日',
+    noEvents: '予定なし',
+    more: 'もっと見る'
+  },
+  ko: {
+    day: '일',
+    week: '주',
+    month: '월',
+    timeline: '타임라인',
+    agenda: '일정 목록',
+    today: '오늘',
+    next: '다음',
+    previous: '이전',
+    mon: '월',
+    tue: '화',
+    wed: '수',
+    thu: '목',
+    fri: '금',
+    sat: '토',
+    sun: '일',
+    search: '검색…',
+    allDay: '종일',
+    noEvents: '일정 없음',
+    more: '더 보기'
+  },
+  zh: {
+    day: '日',
+    week: '周',
+    month: '月',
+    timeline: '时间轴',
+    agenda: '议程',
+    today: '今天',
+    next: '下一个',
+    previous: '上一个',
+    mon: '一',
+    tue: '二',
+    wed: '三',
+    thu: '四',
+    fri: '五',
+    sat: '六',
+    sun: '日',
+    search: '搜索…',
+    allDay: '全天',
+    noEvents: '无事件',
+    more: '更多'
+  }
+}
+
+/** Dictionnaire d'une locale, avec repli sur l'anglais. */
+export function getMessages(locale?: string): CommonMessages {
+  const code = (locale ?? 'en').replace('_', '-').split('-')[0].toLowerCase()
+
+  return MESSAGES[code as LocaleCode] ?? MESSAGES.en
+}
+
+export const messageKeys = Object.keys(MESSAGES.en) as (keyof CommonMessages)[]
