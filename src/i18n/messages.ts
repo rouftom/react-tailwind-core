@@ -28,6 +28,8 @@ export interface CommonMessages {
   sat: string
   sun: string
   search: string
+  /** Nom du bouton qui ouvre le sélecteur de date de la toolbar. */
+  selectDate: string
   allDay: string
   noEvents: string
   /** Libellé du « +n » quand une cellule mois contient trop d'événements. */
@@ -54,6 +56,7 @@ export const MESSAGES: Record<LocaleCode, CommonMessages> = {
     sat: 'السبت',
     sun: 'الأحد',
     search: 'بحث',
+    selectDate: 'اختر تاريخًا',
     allDay: 'طوال اليوم',
     noEvents: 'لا توجد أحداث',
     more: 'المزيد',
@@ -76,6 +79,7 @@ export const MESSAGES: Record<LocaleCode, CommonMessages> = {
     sat: 'Sa',
     sun: 'So',
     search: 'Suchen…',
+    selectDate: 'Datum wählen',
     allDay: 'Ganztägig',
     noEvents: 'Keine Termine',
     more: 'Mehr',
@@ -98,6 +102,7 @@ export const MESSAGES: Record<LocaleCode, CommonMessages> = {
     sat: 'Sat',
     sun: 'Sun',
     search: 'Search…',
+    selectDate: 'Choose a date',
     allDay: 'All day',
     noEvents: 'No events',
     more: 'More',
@@ -120,6 +125,7 @@ export const MESSAGES: Record<LocaleCode, CommonMessages> = {
     sat: 'Sáb',
     sun: 'Dom',
     search: 'Buscar…',
+    selectDate: 'Elegir una fecha',
     allDay: 'Todo el día',
     noEvents: 'Sin eventos',
     more: 'Más',
@@ -142,6 +148,7 @@ export const MESSAGES: Record<LocaleCode, CommonMessages> = {
     sat: 'Sam',
     sun: 'Dim',
     search: 'Chercher…',
+    selectDate: 'Choisir une date',
     allDay: 'Journée entière',
     noEvents: 'Aucun événement',
     more: 'Plus',
@@ -164,6 +171,7 @@ export const MESSAGES: Record<LocaleCode, CommonMessages> = {
     sat: '土',
     sun: '日',
     search: '検索…',
+    selectDate: '日付を選択',
     allDay: '終日',
     noEvents: '予定なし',
     more: 'もっと見る',
@@ -186,6 +194,7 @@ export const MESSAGES: Record<LocaleCode, CommonMessages> = {
     sat: '토',
     sun: '일',
     search: '검색…',
+    selectDate: '날짜 선택',
     allDay: '종일',
     noEvents: '일정 없음',
     more: '더 보기',
@@ -208,6 +217,7 @@ export const MESSAGES: Record<LocaleCode, CommonMessages> = {
     sat: '六',
     sun: '日',
     search: '搜索…',
+    selectDate: '选择日期',
     allDay: '全天',
     noEvents: '无事件',
     more: '更多',
