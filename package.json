@@ -1,6 +1,6 @@
 {
   "name": "@rouftomb/core",
-  "version": "0.0.0",
+  "version": "0.1.0",
   "description": "Socle de la gamme Tailwind Djotta : cn(), tokens CSS, hooks React et helpers de dates/localisation — sans dépendance runtime",
   "keywords": [
     "react",
