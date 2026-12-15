@@ -1,0 +1,66 @@
+{
+  "name": "@rouftomb/core",
+  "version": "0.0.0",
+  "description": "Socle de la gamme Tailwind Djotta : cn(), tokens CSS, hooks React et helpers de dates/localisation — sans dépendance runtime",
+  "keywords": [
+    "react",
+    "tailwind",
+    "design-tokens",
+    "hooks",
+    "date",
+    "i18n"
+  ],
+  "author": "rouftom",
+  "license": "MIT",
+  "type": "module",
+  "sideEffects": false,
+  "main": "./dist/index.cjs",
+  "module": "./dist/index.js",
+  "types": "./dist/index.d.ts",
+  "exports": {
+    ".": {
+      "import": {
+        "types": "./dist/index.d.ts",
+        "default": "./dist/index.js"
+      },
+      "require": {
+        "types": "./dist/index.d.cts",
+        "default": "./dist/index.cjs"
+      }
+    },
+    "./package.json": "./package.json"
+  },
+  "files": [
+    "dist"
+  ],
+  "engines": {
+    "node": ">=18"
+  },
+  "scripts": {
+    "build": "tsdown",
+    "dev": "tsdown --watch",
+    "typecheck": "tsc -p tsconfig.json",
+    "lint": "eslint src",
+    "test": "bun test --preload ../../../test-setup.ts"
+  },
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/rouftom/djotta-libs-oss.git",
+    "directory": "packages/tailwind/core"
+  },
+  "homepage": "https://github.com/rouftom/djotta-libs-oss/tree/main/packages/tailwind/core#readme",
+  "bugs": {
+    "url": "https://github.com/rouftom/djotta-libs-oss/issues"
+  },
+  "peerDependencies": {
+    "react": "^18.3.0 || ^19.0.0"
+  },
+  "devDependencies": {
+    "@types/react": "^19.3.4",
+    "react": "^19.3.1",
+    "react-dom": "^19.3.1"
+  },
+  "publishConfig": {
+    "access": "public"
+  }
+}
