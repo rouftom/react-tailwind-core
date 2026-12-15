@@ -43,6 +43,8 @@ export interface CommonMessages {
   endBeforeStart: string
   allDay: string
   noEvents: string
+  /** Nom du groupe de boutons qui choisit la vue. */
+  viewSwitcher: string
   /** Libellé du « +n » quand une cellule mois contient trop d'événements. */
   more: string
   /** Ligne des événements sans `groupLabel` ni `user` (timeline). */
@@ -79,6 +81,7 @@ export const MESSAGES: Record<LocaleCode, CommonMessages> = {
     endBeforeStart: 'يجب أن تكون النهاية بعد البداية.',
     allDay: 'طوال اليوم',
     noEvents: 'لا توجد أحداث',
+    viewSwitcher: 'تبديل العرض',
     more: 'المزيد',
     ungrouped: 'غير معيّن'
   },
@@ -111,6 +114,7 @@ export const MESSAGES: Record<LocaleCode, CommonMessages> = {
     endBeforeStart: 'Das Ende muss nach dem Beginn liegen.',
     allDay: 'Ganztägig',
     noEvents: 'Keine Termine',
+    viewSwitcher: 'Ansicht wechseln',
     more: 'Mehr',
     ungrouped: 'Nicht zugewiesen'
   },
@@ -143,6 +147,7 @@ export const MESSAGES: Record<LocaleCode, CommonMessages> = {
     endBeforeStart: 'The end must be after the start.',
     allDay: 'All day',
     noEvents: 'No events',
+    viewSwitcher: 'Switch view',
     more: 'More',
     ungrouped: 'Unassigned'
   },
@@ -175,6 +180,7 @@ export const MESSAGES: Record<LocaleCode, CommonMessages> = {
     endBeforeStart: 'El fin debe ser posterior al inicio.',
     allDay: 'Todo el día',
     noEvents: 'Sin eventos',
+    viewSwitcher: 'Cambiar vista',
     more: 'Más',
     ungrouped: 'Sin asignar'
   },
@@ -207,6 +213,7 @@ export const MESSAGES: Record<LocaleCode, CommonMessages> = {
     endBeforeStart: 'La fin doit suivre le début.',
     allDay: 'Journée entière',
     noEvents: 'Aucun événement',
+    viewSwitcher: 'Changer de vue',
     more: 'Plus',
     ungrouped: 'Non assigné'
   },
@@ -239,6 +246,7 @@ export const MESSAGES: Record<LocaleCode, CommonMessages> = {
     endBeforeStart: '終了は開始より後にしてください。',
     allDay: '終日',
     noEvents: '予定なし',
+    viewSwitcher: '表示の切り替え',
     more: 'もっと見る',
     ungrouped: '未割り当て'
   },
@@ -271,6 +279,7 @@ export const MESSAGES: Record<LocaleCode, CommonMessages> = {
     endBeforeStart: '종료는 시작 이후여야 합니다.',
     allDay: '종일',
     noEvents: '일정 없음',
+    viewSwitcher: '보기 전환',
     more: '더 보기',
     ungrouped: '미지정'
   },
@@ -303,6 +312,7 @@ export const MESSAGES: Record<LocaleCode, CommonMessages> = {
     endBeforeStart: '结束时间必须晚于开始时间。',
     allDay: '全天',
     noEvents: '无事件',
+    viewSwitcher: '切换视图',
     more: '更多',
     ungrouped: '未分配'
   }
