@@ -10,6 +10,7 @@ export {
 export type { DeepPartial, ThemeTokens } from './tokens'
 
 export { useControllableState } from './hooks/useControllableState'
+export { useDebouncedValue } from './hooks/useDebouncedValue'
 export type { UseControllableStateOptions } from './hooks/useControllableState'
 export { useIsomorphicLayoutEffect } from './hooks/useIsomorphicLayoutEffect'
 export { useMediaQuery } from './hooks/useMediaQuery'
