@@ -45,12 +45,11 @@
   },
   "repository": {
     "type": "git",
-    "url": "git+https://github.com/rouftom/djotta-libs-oss.git",
-    "directory": "packages/tailwind/core"
+    "url": "git+https://github.com/rouftom/react-tailwind-core.git"
   },
-  "homepage": "https://github.com/rouftom/djotta-libs-oss/tree/main/packages/tailwind/core#readme",
+  "homepage": "https://github.com/rouftom/react-tailwind-core#readme",
   "bugs": {
-    "url": "https://github.com/rouftom/djotta-libs-oss/issues"
+    "url": "https://github.com/rouftom/react-tailwind-core/issues"
   },
   "peerDependencies": {
     "react": "^18.3.0 || ^19.0.0"
