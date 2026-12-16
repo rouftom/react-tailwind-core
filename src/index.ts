@@ -58,6 +58,8 @@ export {
 
 export { getMessages, messageKeys, MESSAGES } from './i18n/messages'
 export type { CommonMessages } from './i18n/messages'
+export { getWebcamMessages, WEBCAM_MESSAGES } from './i18n/webcam-messages'
+export type { WebcamMessages } from './i18n/webcam-messages'
 export {
   getUploaderMessages,
   UPLOADER_MESSAGES
