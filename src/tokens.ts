@@ -26,8 +26,14 @@ export interface ThemeTokens {
     secondary: string
     secondaryForeground: string
     success: string
+    /** Fond teinté d'un message de succès. */
+    successMuted: string
     warning: string
+    /** Fond teinté d'un avertissement. */
+    warningMuted: string
     danger: string
+    /** Fond teinté d'une erreur. */
+    dangerMuted: string
     focus: string
   }
   radius: {
@@ -70,8 +76,11 @@ export const defaultTokens: ThemeTokens = {
     secondary: '#7c3aed',
     secondaryForeground: '#ffffff',
     success: '#16a34a',
+    successMuted: '#f0fdf4',
     warning: '#d97706',
+    warningMuted: '#fffbeb',
     danger: '#dc2626',
+    dangerMuted: '#fef2f2',
     focus: '#93c5fd'
   },
   radius: {
@@ -106,7 +115,9 @@ function isPlainObject(value: unknown): value is Record<string, unknown> {
 }
 
 /** Fusion récursive (un niveau par groupe de tokens), sans mutation. */
-export function createTokens(overrides: DeepPartial<ThemeTokens> = {}): ThemeTokens {
+export function createTokens(
+  overrides: DeepPartial<ThemeTokens> = {}
+): ThemeTokens {
   const result = { ...defaultTokens } as unknown as Record<string, unknown>
 
   for (const [group, value] of Object.entries(overrides)) {

@@ -28,9 +28,18 @@ describe('tokensToCssVars', () => {
     const vars = tokensToCssVars()
 
     expect(vars['--rt-color-primary']).toBe(defaultTokens.color.primary)
+    expect(vars['--rt-color-danger-muted']).toBe('#fef2f2')
     expect(vars['--rt-space-1']).toBe('0.25rem')
     expect(vars['--rt-radius-full']).toBe('9999px')
     expect(vars['--rt-z-index-modal']).toBe(defaultTokens.zIndex.modal)
+  })
+
+  test('expose les fonds teintés de chaque état', () => {
+    const { color } = createTokens()
+
+    expect(color.successMuted).toBe('#f0fdf4')
+    expect(color.warningMuted).toBe('#fffbeb')
+    expect(color.dangerMuted).toBe('#fef2f2')
   })
 
   test('respecte un préfixe personnalisé', () => {
