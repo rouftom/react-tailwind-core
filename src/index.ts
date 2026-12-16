@@ -58,5 +58,14 @@ export {
 
 export { getMessages, messageKeys, MESSAGES } from './i18n/messages'
 export type { CommonMessages } from './i18n/messages'
-export { createTranslator, TranslatorContext, useTranslator } from './i18n/translator'
+export {
+  getUploaderMessages,
+  UPLOADER_MESSAGES
+} from './i18n/uploader-messages'
+export type { UploaderMessages } from './i18n/uploader-messages'
+export {
+  createTranslator,
+  TranslatorContext,
+  useTranslator
+} from './i18n/translator'
 export type { MessageOverrides, Translator } from './i18n/translator'
