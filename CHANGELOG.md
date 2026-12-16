@@ -1,5 +1,15 @@
 # @rouftomb/core
 
+## 0.3.0
+
+### Minor Changes
+
+- b5319c9: Ajoute un menu d'options à la barre d'outils du scheduler Tailwind (export CSV,
+  export PDF et impression) et les aides d'export associées : `eventsToCsv`,
+  `eventsToPdf`, `downloadEventsCsv`, `downloadEventsPdf` et le composant
+  `OptionsMenu`. Les libellés `options`, `exportCsv`, `exportPdf` et `print`
+  rejoignent les huit dictionnaires de `@rouftomb/core`.
+
 ## 0.2.1
 
 ### Patch Changes
