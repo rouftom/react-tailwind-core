@@ -1,6 +1,6 @@
 {
   "name": "@rouftomb/core",
-  "version": "0.2.0",
+  "version": "0.2.1",
   "description": "Foundation for the Tailwind line: cn(), CSS tokens, React hooks and date/locale helpers, no runtime dependency",
   "keywords": [
     "react",

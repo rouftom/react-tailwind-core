@@ -1,5 +1,11 @@
 # @rouftomb/core
 
+## 0.2.1
+
+### Patch Changes
+
+- `formatTimeRange` sépare les deux heures par un trait d'union simple.
+
 ## 0.2.0
 
 ### Minor Changes
