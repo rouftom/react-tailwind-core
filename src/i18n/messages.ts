@@ -41,6 +41,8 @@ export interface CommonMessages {
   /** Messages de validation du dialogue. */
   titleRequired: string
   endBeforeStart: string
+  /** Date/heure illisible dans le dialogue. */
+  invalidDate: string
   allDay: string
   noEvents: string
   /** Nom du groupe de boutons qui choisit la vue. */
@@ -66,6 +68,7 @@ export interface CommonMessages {
   assignee: string
   color: string
   date: string
+  time: string
 }
 
 export const MESSAGES: Record<LocaleCode, CommonMessages> = {
@@ -96,6 +99,7 @@ export const MESSAGES: Record<LocaleCode, CommonMessages> = {
     cancel: 'إلغاء',
     titleRequired: 'العنوان مطلوب.',
     endBeforeStart: 'يجب أن تكون النهاية بعد البداية.',
+    invalidDate: 'التاريخ غير صالح.',
     allDay: 'طوال اليوم',
     noEvents: 'لا توجد أحداث',
     viewSwitcher: 'تبديل العرض',
@@ -114,7 +118,8 @@ export const MESSAGES: Record<LocaleCode, CommonMessages> = {
     group: 'المجموعة',
     assignee: 'المسؤول',
     color: 'اللون',
-    date: 'التاريخ'
+    date: 'التاريخ',
+    time: 'الوقت'
   },
   de: {
     day: 'Tag',
@@ -143,6 +148,7 @@ export const MESSAGES: Record<LocaleCode, CommonMessages> = {
     cancel: 'Abbrechen',
     titleRequired: 'Ein Titel ist erforderlich.',
     endBeforeStart: 'Das Ende muss nach dem Beginn liegen.',
+    invalidDate: 'Das Datum ist ungültig.',
     allDay: 'Ganztägig',
     noEvents: 'Keine Termine',
     viewSwitcher: 'Ansicht wechseln',
@@ -161,7 +167,8 @@ export const MESSAGES: Record<LocaleCode, CommonMessages> = {
     group: 'Gruppe',
     assignee: 'Zuständig',
     color: 'Farbe',
-    date: 'Datum'
+    date: 'Datum',
+    time: 'Uhrzeit'
   },
   en: {
     day: 'Day',
@@ -190,6 +197,7 @@ export const MESSAGES: Record<LocaleCode, CommonMessages> = {
     cancel: 'Cancel',
     titleRequired: 'A title is required.',
     endBeforeStart: 'The end must be after the start.',
+    invalidDate: 'Enter a valid date.',
     allDay: 'All day',
     noEvents: 'No events',
     viewSwitcher: 'Switch view',
@@ -208,7 +216,8 @@ export const MESSAGES: Record<LocaleCode, CommonMessages> = {
     group: 'Group',
     assignee: 'Assignee',
     color: 'Color',
-    date: 'Date'
+    date: 'Date',
+    time: 'Time'
   },
   es: {
     day: 'Día',
@@ -237,6 +246,7 @@ export const MESSAGES: Record<LocaleCode, CommonMessages> = {
     cancel: 'Cancelar',
     titleRequired: 'Se requiere un título.',
     endBeforeStart: 'El fin debe ser posterior al inicio.',
+    invalidDate: 'Introduce una fecha válida.',
     details: 'Detalles',
     none: 'Ninguno',
     allDay: 'Todo el día',
@@ -255,7 +265,8 @@ export const MESSAGES: Record<LocaleCode, CommonMessages> = {
     group: 'Grupo',
     assignee: 'Responsable',
     color: 'Color',
-    date: 'Fecha'
+    date: 'Fecha',
+    time: 'Hora'
   },
   fr: {
     day: 'Jour',
@@ -284,6 +295,7 @@ export const MESSAGES: Record<LocaleCode, CommonMessages> = {
     cancel: 'Annuler',
     titleRequired: 'Un titre est requis.',
     endBeforeStart: 'La fin doit suivre le début.',
+    invalidDate: 'Choisis une date valide.',
     allDay: 'Journée entière',
     noEvents: 'Aucun événement',
     viewSwitcher: 'Changer de vue',
@@ -302,7 +314,8 @@ export const MESSAGES: Record<LocaleCode, CommonMessages> = {
     group: 'Groupe',
     assignee: 'Responsable',
     color: 'Couleur',
-    date: 'Date'
+    date: 'Date',
+    time: 'Heure'
   },
   ja: {
     day: '日',
@@ -333,6 +346,7 @@ export const MESSAGES: Record<LocaleCode, CommonMessages> = {
     cancel: 'キャンセル',
     titleRequired: 'タイトルは必須です。',
     endBeforeStart: '終了は開始より後にしてください。',
+    invalidDate: '有効な日付を入力してください。',
     allDay: '終日',
     noEvents: '予定なし',
     viewSwitcher: '表示の切り替え',
@@ -349,7 +363,8 @@ export const MESSAGES: Record<LocaleCode, CommonMessages> = {
     group: 'グループ',
     assignee: '担当者',
     color: '色',
-    date: '日付'
+    date: '日付',
+    time: '時刻'
   },
   ko: {
     day: '일',
@@ -380,6 +395,7 @@ export const MESSAGES: Record<LocaleCode, CommonMessages> = {
     cancel: '취소',
     titleRequired: '제목이 필요합니다.',
     endBeforeStart: '종료는 시작 이후여야 합니다.',
+    invalidDate: '유효한 날짜를 입력하세요.',
     allDay: '종일',
     noEvents: '일정 없음',
     viewSwitcher: '보기 전환',
@@ -396,7 +412,8 @@ export const MESSAGES: Record<LocaleCode, CommonMessages> = {
     group: '그룹',
     assignee: '담당자',
     color: '색상',
-    date: '날짜'
+    date: '날짜',
+    time: '시간'
   },
   zh: {
     day: '日',
@@ -427,6 +444,7 @@ export const MESSAGES: Record<LocaleCode, CommonMessages> = {
     cancel: '取消',
     titleRequired: '需要标题。',
     endBeforeStart: '结束时间必须晚于开始时间。',
+    invalidDate: '请输入有效日期。',
     allDay: '全天',
     noEvents: '无事件',
     viewSwitcher: '切换视图',
@@ -443,7 +461,8 @@ export const MESSAGES: Record<LocaleCode, CommonMessages> = {
     group: '分组',
     assignee: '负责人',
     color: '颜色',
-    date: '日期'
+    date: '日期',
+    time: '时间'
   }
 }
 

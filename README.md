@@ -118,7 +118,7 @@ Ordre de résolution : surcharges → dictionnaire de la locale → anglais → 
 `getMessages('fr-FR')` retombe sur `fr`, une locale inconnue sur `en`.
 `messageKeys` liste les clés communes (`day`, `week`, `month`, `timeline`,
 `agenda`, `today`, `next`, `previous`, jours de la semaine, `search`, `allDay`,
-`noEvents`, `more`).
+`noEvents`, `more`, `invalidDate`, `time`).
 
 Les libellés de jours et de mois ne sont **pas** dans les dictionnaires : ils
 viennent d'`Intl` (`getWeekdayNames`, `getMonthNames`) et suivent la locale
