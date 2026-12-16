@@ -8,6 +8,8 @@ export {
   tokensToCssVars
 } from './tokens'
 export type { DeepPartial, ThemeTokens } from './tokens'
+export { ThemeProvider } from './theme'
+export type { ThemeProviderProps } from './theme'
 
 export { useControllableState } from './hooks/useControllableState'
 export { useDebouncedValue } from './hooks/useDebouncedValue'

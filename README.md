@@ -37,13 +37,36 @@ en kebab-case (`--rt-z-index-modal`, `--rt-space-1`).
 
 Groupes : `color`, `radius`, `space`, `font`, `zIndex`.
 
+## `ThemeProvider`
+
+Pose le thème d'un projet pour toute la gamme Tailwind : les composants ne
+lisent que les variables `--rt-*`, un seul provider suffit donc à uniformiser
+scheduler, uploader et webcam.
+
+```tsx
+import { createTokens, ThemeProvider } from '@rouftomb/core'
+
+;<ThemeProvider
+  global
+  colorScheme={mode} // 'light' | 'dark' : contrôles natifs (champs date/heure)
+  theme={createTokens({ color: { primary: '#16a34a' } })}
+>
+  <App />
+</ThemeProvider>
+```
+
+`global` écrit un `<style>` sur `:root` (les portails héritent aussi du thème) ;
+sans `global`, les variables sont posées sur le conteneur rendu (`as`, `div` par
+défaut). `tokens` accepte des surcharges partielles quand on n'a pas déjà
+résolu un thème complet.
+
 ## Hooks
 
-| Hook | Rôle |
-|---|---|
-| `useControllableState({ value, defaultValue, onChange })` | composant contrôlé **ou** non contrôlé, sans bifurcation côté appelant |
-| `useMediaQuery(query, { defaultValue })` | `matchMedia` réactif via `useSyncExternalStore`, compatible SSR/hydratation |
-| `useIsomorphicLayoutEffect` | `useLayoutEffect` côté client, `useEffect` côté serveur |
+| Hook                                                      | Rôle                                                                        |
+| --------------------------------------------------------- | --------------------------------------------------------------------------- |
+| `useControllableState({ value, defaultValue, onChange })` | composant contrôlé **ou** non contrôlé, sans bifurcation côté appelant      |
+| `useMediaQuery(query, { defaultValue })`                  | `matchMedia` réactif via `useSyncExternalStore`, compatible SSR/hydratation |
+| `useIsomorphicLayoutEffect`                               | `useLayoutEffect` côté client, `useEffect` côté serveur                     |
 
 ## Dates et locales
 
@@ -52,15 +75,20 @@ dépendance de fuseau.
 
 ```ts
 import {
-  getMonthMatrix, toDateKey, parseDateKey, combineDateTime,
-  getWeekdayNames, formatMonthYear, isRtl
+  getMonthMatrix,
+  toDateKey,
+  parseDateKey,
+  combineDateTime,
+  getWeekdayNames,
+  formatMonthYear,
+  isRtl
 } from '@rouftomb/core'
 
-getMonthMatrix(new Date(2026, 11, 15))     // 6 semaines × 7 jours
-toDateKey(new Date(2026, 11, 15))          // '2026-12-15' (pas de décalage UTC)
-combineDateTime(date, '08:15')             // Date locale
-getWeekdayNames('fr', { style: 'short' })  // ['lun.', 'mar.', …]
-isRtl('ar')                                // true
+getMonthMatrix(new Date(2026, 11, 15)) // 6 semaines × 7 jours
+toDateKey(new Date(2026, 11, 15)) // '2026-12-15' (pas de décalage UTC)
+combineDateTime(date, '08:15') // Date locale
+getWeekdayNames('fr', { style: 'short' }) // ['lun.', 'mar.', …]
+isRtl('ar') // true
 ```
 
 Locales embarquées : `ar`, `de`, `en`, `es`, `fr`, `ja`, `ko`, `zh`.
