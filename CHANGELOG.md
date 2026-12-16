@@ -1,5 +1,45 @@
 # @rouftomb/core
 
+## 0.2.0
+
+### Minor Changes
+
+- fa2d4e0: Ajoute `ThemeProvider` : un seul provider pose les jetons `--rt-*` pour toute la
+  gamme Tailwind, en mode `global` (`<style>` sur `:root`, portails compris) ou sur
+  un conteneur. `colorScheme` aligne les contrôles natifs (champs date/heure,
+  barres de défilement) sur le mode clair ou sombre.
+
+### Patch Changes
+
+- 22657e8: Ajoute `invalidDate` et `time` aux messages communs des 8 locales : les
+  dialogues de formulaire peuvent signaler une date impossible et nommer le
+  champ horaire sans libellé codé en dur.
+- 308732d: Ajoute `successMuted`, `warningMuted` et `dangerMuted` aux tokens de couleur :
+  les composants Tailwind utilisaient déjà `--rt-color-danger-muted` en secours,
+  la variable n'existait pas et un thème sombre héritait d'un fond rose clair.
+  Chaque état a maintenant son fond teinté par défaut, surchargeable comme les
+  autres.
+- 4952d61: Ajoute les libellés de l'uploader (`UPLOADER_MESSAGES`,
+  `getUploaderMessages`) pour les 8 locales, dans un dictionnaire séparé de
+  celui du calendrier.
+- 6755e9b: Ajoute les libellés de la webcam (`WEBCAM_MESSAGES`, `getWebcamMessages`) pour
+  les 8 locales, dans leur propre dictionnaire.
+- deced98: Ajoute les participants aux événements (`EventAttendee`, champ `attendees`) et
+  les affiche en pile d'initiales via `AvatarStack` dans les vues semaine, mois,
+  agenda et timeline ; `data-event="<id>"` est posé sur chaque bouton
+  d'événement pour brancher un menu contextuel externe.
+  
+  Corrige aussi la timeline : une barre qui commence ou finit hors de la période
+  a désormais un angle droit (`continuesBefore` / `continuesAfter`) et une
+  largeur minimale, au lieu de disparaître sous le pixel sur une échelle
+  hebdomadaire. Les ombres par défaut sont retirées (timeline, cartes, sélecteur
+  de date) et le glisser affiche un aperçu flottant qui suit le pointeur.
+  
+  Côté `@rouftomb/core`, le vocabulaire commun gagne les clés d'un menu de tâche
+  (`actions`, `details`, `none`, `moreActions`, `edit`, `duplicate`, `delete`,
+  `close`, `attendees`, `description`, `group`, `assignee`, `color`, `date`) dans
+  les 8 locales.
+
 ## 0.1.0
 
 ### Minor Changes
