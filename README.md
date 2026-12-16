@@ -1,8 +1,8 @@
 # @rouftomb/core
 
-Socle de la gamme Tailwind Djotta. Zéro dépendance runtime (hors React en peer),
-zéro CSS imposé : les composants consomment des variables CSS et se contentent de
-classes utilitaires.
+Foundation of the Djotta Tailwind line. Zero runtime dependency (apart from React
+as a peer), zero imposed CSS: the components consume CSS variables and make do
+with utility classes.
 
 ```bash
 bun add @rouftomb/core
@@ -10,7 +10,7 @@ bun add @rouftomb/core
 
 ## `cn()`
 
-Assemble des classes conditionnelles. Équivalent minimal de `clsx` :
+Assembles conditional classes. Minimal equivalent of `clsx`:
 
 ```ts
 import { cn } from '@rouftomb/core'
@@ -19,8 +19,8 @@ cn('px-2', isActive && 'bg-blue-600', ['rounded', { 'opacity-50': disabled }])
 // → 'px-2 bg-blue-600 rounded opacity-50'
 ```
 
-Pas de dédoublonnage (contrairement à `tailwind-merge`) : les conflits Tailwind
-restent explicites dans le code.
+No deduplication (unlike `tailwind-merge`): Tailwind conflicts stay explicit in
+the code.
 
 ## Tokens
 
@@ -31,47 +31,47 @@ const tokens = createTokens({ color: { primary: '#e11d48' } })
 const css = tokensToCssText(tokens) // ":root { --rt-color-primary: #e11d48; … }"
 ```
 
-`tokensToCssVars(tokens)` renvoie l'objet `{ '--rt-color-primary': … }` si tu
-préfères l'étaler dans un `style`. Les noms suivent `--<préfixe>-<groupe>-<clé>`
-en kebab-case (`--rt-z-index-modal`, `--rt-space-1`).
+`tokensToCssVars(tokens)` returns the `{ '--rt-color-primary': … }` object if you
+prefer to spread it in a `style`. Names follow `--<prefix>-<group>-<key>` in
+kebab-case (`--rt-z-index-modal`, `--rt-space-1`).
 
-Groupes : `color`, `radius`, `space`, `font`, `zIndex`.
+Groups: `color`, `radius`, `space`, `font`, `zIndex`.
 
 ## `ThemeProvider`
 
-Pose le thème d'un projet pour toute la gamme Tailwind : les composants ne
-lisent que les variables `--rt-*`, un seul provider suffit donc à uniformiser
-scheduler, uploader et webcam.
+Sets the theme of a project for the whole Tailwind line: the components only read
+the `--rt-*` variables, so a single provider is enough to make scheduler, uploader
+and webcam consistent.
 
 ```tsx
 import { createTokens, ThemeProvider } from '@rouftomb/core'
 
 ;<ThemeProvider
   global
-  colorScheme={mode} // 'light' | 'dark' : contrôles natifs (champs date/heure)
+  colorScheme={mode} // 'light' | 'dark': native controls (date/time fields)
   theme={createTokens({ color: { primary: '#16a34a' } })}
 >
   <App />
 </ThemeProvider>
 ```
 
-`global` écrit un `<style>` sur `:root` (les portails héritent aussi du thème) ;
-sans `global`, les variables sont posées sur le conteneur rendu (`as`, `div` par
-défaut). `tokens` accepte des surcharges partielles quand on n'a pas déjà
-résolu un thème complet.
+`global` writes a `<style>` on `:root` (portals inherit the theme too); without
+`global`, the variables are set on the rendered container (`as`, `div` by
+default). `tokens` accepts partial overrides when a complete theme has not been
+resolved yet.
 
 ## Hooks
 
-| Hook                                                      | Rôle                                                                        |
+| Hook                                                      | Role                                                                        |
 | --------------------------------------------------------- | --------------------------------------------------------------------------- |
-| `useControllableState({ value, defaultValue, onChange })` | composant contrôlé **ou** non contrôlé, sans bifurcation côté appelant      |
-| `useMediaQuery(query, { defaultValue })`                  | `matchMedia` réactif via `useSyncExternalStore`, compatible SSR/hydratation |
-| `useIsomorphicLayoutEffect`                               | `useLayoutEffect` côté client, `useEffect` côté serveur                     |
+| `useControllableState({ value, defaultValue, onChange })` | controlled **or** uncontrolled component, with no branch on the caller side |
+| `useMediaQuery(query, { defaultValue })`                  | reactive `matchMedia` through `useSyncExternalStore`, SSR/hydration friendly |
+| `useIsomorphicLayoutEffect`                               | `useLayoutEffect` on the client, `useEffect` on the server                  |
 
-## Dates et locales
+## Dates and locales
 
-Tout est en heure locale, sur des `Date` natifs — pas de `date-fns`, pas de
-dépendance de fuseau.
+Everything is in local time, on native `Date` values - no `date-fns`, no time
+zone dependency.
 
 ```ts
 import {
@@ -84,21 +84,21 @@ import {
   isRtl
 } from '@rouftomb/core'
 
-getMonthMatrix(new Date(2026, 11, 15)) // 6 semaines × 7 jours
-toDateKey(new Date(2026, 11, 15)) // '2026-12-15' (pas de décalage UTC)
-combineDateTime(date, '08:15') // Date locale
+getMonthMatrix(new Date(2026, 11, 15)) // 6 weeks × 7 days
+toDateKey(new Date(2026, 11, 15)) // '2026-12-15' (no UTC shift)
+combineDateTime(date, '08:15') // local Date
 getWeekdayNames('fr', { style: 'short' }) // ['lun.', 'mar.', …]
 isRtl('ar') // true
 ```
 
-Locales embarquées : `ar`, `de`, `en`, `es`, `fr`, `ja`, `ko`, `zh`.
-`resolveLocale('fr-FR')` retombe sur `fr`, une locale inconnue sur `en`.
-Les libellés viennent d'`Intl` : aucun dictionnaire de jours/mois à maintenir.
+Bundled locales: `ar`, `de`, `en`, `es`, `fr`, `ja`, `ko`, `zh`.
+`resolveLocale('fr-FR')` falls back to `fr`, an unknown locale to `en`. Labels
+come from `Intl`: no day/month dictionary to maintain.
 
 ## i18n
 
-Dictionnaires embarqués pour 8 langues (`ar`, `de`, `en`, `es`, `fr`, `ja`,
-`ko`, `zh`) et un traducteur minimal, sans dépendance :
+Bundled dictionaries for 8 languages (`ar`, `de`, `en`, `es`, `fr`, `ja`, `ko`,
+`zh`) and a minimal translator, with no dependency:
 
 ```tsx
 import { createTranslator, TranslatorContext, useTranslator } from '@rouftomb/core'
@@ -106,20 +106,23 @@ import { createTranslator, TranslatorContext, useTranslator } from '@rouftomb/co
 const t = createTranslator('fr', { today: 'Maintenant' })
 
 t('month')            // 'Mois'
-t('absent.key')       // 'absent.key' (repli sur la clé brute)
+t('absent.key')       // 'absent.key' (falls back to the raw key)
 
 <TranslatorContext.Provider value={t}>…</TranslatorContext.Provider>
 
-// Dans un composant :
-const t = useTranslator() // anglais hors provider
+// In a component:
+const t = useTranslator() // English outside a provider
 ```
 
-Ordre de résolution : surcharges → dictionnaire de la locale → anglais → clé.
-`getMessages('fr-FR')` retombe sur `fr`, une locale inconnue sur `en`.
-`messageKeys` liste les clés communes (`day`, `week`, `month`, `timeline`,
-`agenda`, `today`, `next`, `previous`, jours de la semaine, `search`, `allDay`,
+Resolution order: overrides → locale dictionary → English → key.
+`getMessages('fr-FR')` falls back to `fr`, an unknown locale to `en`.
+`messageKeys` lists the common keys (`day`, `week`, `month`, `timeline`,
+`agenda`, `today`, `next`, `previous`, week days, `search`, `allDay`,
 `noEvents`, `more`, `invalidDate`, `time`).
 
-Les libellés de jours et de mois ne sont **pas** dans les dictionnaires : ils
-viennent d'`Intl` (`getWeekdayNames`, `getMonthNames`) et suivent la locale
-gratuitement.
+Day and month labels are **not** in the dictionaries: they come from `Intl`
+(`getWeekdayNames`, `getMonthNames`) and follow the locale for free.
+
+## License
+
+MIT (c) rouftom
