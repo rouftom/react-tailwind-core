@@ -144,7 +144,7 @@ describe('formats', () => {
     const start = new Date(2026, 11, 15, 14, 0)
     const end = new Date(2026, 11, 15, 15, 30)
 
-    expect(formatTimeRange(start, end, 'fr')).toContain('–')
+    expect(formatTimeRange(start, end, 'fr')).toBe('14:00 - 15:30')
   })
 
   test('une date invalide ne lève pas', () => {

@@ -35,7 +35,7 @@ export function formatTime(
   )
 }
 
-/** « décembre 2026 » — en-tête de la vue mois. */
+/** « décembre 2026 » - en-tête de la vue mois. */
 export function formatMonthYear(date: Date, locale?: string): string {
   return formatDate(date, locale, { month: 'long', year: 'numeric' })
 }
@@ -49,7 +49,7 @@ export function formatWeekday(
   return formatDate(date, locale, { weekday: style })
 }
 
-/** Intervalle horaire lisible, ex. `14:00 – 15:30`. */
+/** Intervalle horaire lisible, ex. `14:00 - 15:30`. */
 export function formatTimeRange(
   start: Date,
   end: Date,
@@ -58,5 +58,5 @@ export function formatTimeRange(
   const from = formatTime(start, locale)
   const to = formatTime(end, locale)
 
-  return to ? `${from} – ${to}` : from
+  return to ? `${from} - ${to}` : from
 }

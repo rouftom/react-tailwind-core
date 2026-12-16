@@ -1,12 +1,10 @@
 import type { LocaleCode } from '../date/locales'
 
 /**
- * Libellés communs aux composants de calendrier des deux gammes.
+ * Libellés communs aux composants de calendrier.
  *
- * Source unique de la gamme Tailwind. La gamme MUI garde ses propres JSON :
- * `react-mui-scheduler` est publié séparément et ne doit pas dépendre d'un
- * paquet Tailwind ; les clés communes sont volontairement identiques, la
- * convergence pourra se faire quand la 3.x sera stabilisée.
+ * Source unique de la gamme : chaque paquet lit les mêmes clés, ce qui évite
+ * de dupliquer les dictionnaires. L'anglais sert de repli.
  *
  * Un composant peut toujours surcharger une clé via
  * `createTranslator(locale, overrides)`.

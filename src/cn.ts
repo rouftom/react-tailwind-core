@@ -12,7 +12,7 @@ export type ClassValue =
  * Assemble des classes conditionnelles en une seule chaîne.
  *
  * Équivalent minimal de `clsx` sans dépendance : `cn('a', cond && 'b', ['c'])`.
- * Ne dédoublonne pas les classes (contrairement à `tailwind-merge`) — les
+ * Ne dédoublonne pas les classes (contrairement à `tailwind-merge`) - les
  * conflits Tailwind restent explicites.
  */
 export function cn(...inputs: ClassValue[]): string {

@@ -10,7 +10,7 @@ export interface UseMediaQueryOptions {
  *
  * `useSyncExternalStore` garantit la cohérence de l'hydratation : le serveur et
  * le premier rendu client utilisent `defaultValue`, puis la vraie valeur est
- * appliquée après abonnement — sans `useEffect` ni état intermédiaire.
+ * appliquée après abonnement - sans `useEffect` ni état intermédiaire.
  */
 export function useMediaQuery(
   query: string,

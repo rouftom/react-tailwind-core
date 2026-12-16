@@ -2,7 +2,7 @@
  * Helpers de dates de la gamme Tailwind.
  *
  * Règle : tout est calculé en heure locale, sur des `Date` natifs. Pas de
- * `date-fns`, pas de fuseau implicite, pas de dépendance — les opérations sont
+ * `date-fns`, pas de fuseau implicite, pas de dépendance - les opérations sont
  * pures et testables.
  */
 
@@ -103,7 +103,7 @@ export function differenceInDays(a: Date, b: Date): number {
  * Grille du mois : 6 semaines × 7 jours couvrant `date`, bords inclus.
  *
  * Toujours 42 cases pour que la hauteur du calendrier ne saute pas d'un mois à
- * l'autre — le comportement attendu par les vues « mois ».
+ * l'autre - le comportement attendu par les vues « mois ».
  */
 export function getMonthMatrix(
   date: Date,
