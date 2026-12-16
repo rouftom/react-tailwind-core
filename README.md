@@ -1,8 +1,9 @@
 # @rouftomb/core
 
-Foundation of the Djotta Tailwind line. Zero runtime dependency (apart from React
-as a peer), zero imposed CSS: the components consume CSS variables and make do
-with utility classes.
+Foundation for the Tailwind components: `cn()`, CSS tokens, React hooks and
+date/locale helpers. Zero runtime dependency (apart from React as a peer), zero
+imposed CSS: the components consume CSS variables and make do with utility
+classes.
 
 ```bash
 bun add @rouftomb/core
