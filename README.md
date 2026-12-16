@@ -47,7 +47,7 @@ and webcam consistent.
 ```tsx
 import { createTokens, ThemeProvider } from '@rouftomb/core'
 
-;<ThemeProvider
+<ThemeProvider
   global
   colorScheme={mode} // 'light' | 'dark': native controls (date/time fields)
   theme={createTokens({ color: { primary: '#16a34a' } })}
