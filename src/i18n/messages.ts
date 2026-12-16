@@ -67,6 +67,11 @@ export interface CommonMessages {
   color: string
   date: string
   time: string
+  /** Menu d'options de la barre d'outils. */
+  options: string
+  exportCsv: string
+  exportPdf: string
+  print: string
 }
 
 export const MESSAGES: Record<LocaleCode, CommonMessages> = {
@@ -117,7 +122,11 @@ export const MESSAGES: Record<LocaleCode, CommonMessages> = {
     assignee: 'المسؤول',
     color: 'اللون',
     date: 'التاريخ',
-    time: 'الوقت'
+    time: 'الوقت',
+    options: 'خيارات',
+    exportCsv: 'تصدير CSV',
+    exportPdf: 'تصدير PDF',
+    print: 'طباعة'
   },
   de: {
     day: 'Tag',
@@ -166,7 +175,11 @@ export const MESSAGES: Record<LocaleCode, CommonMessages> = {
     assignee: 'Zuständig',
     color: 'Farbe',
     date: 'Datum',
-    time: 'Uhrzeit'
+    time: 'Uhrzeit',
+    options: 'Optionen',
+    exportCsv: 'CSV exportieren',
+    exportPdf: 'PDF exportieren',
+    print: 'Drucken'
   },
   en: {
     day: 'Day',
@@ -215,7 +228,11 @@ export const MESSAGES: Record<LocaleCode, CommonMessages> = {
     assignee: 'Assignee',
     color: 'Color',
     date: 'Date',
-    time: 'Time'
+    time: 'Time',
+    options: 'Options',
+    exportCsv: 'Export CSV',
+    exportPdf: 'Export PDF',
+    print: 'Print'
   },
   es: {
     day: 'Día',
@@ -264,7 +281,11 @@ export const MESSAGES: Record<LocaleCode, CommonMessages> = {
     assignee: 'Responsable',
     color: 'Color',
     date: 'Fecha',
-    time: 'Hora'
+    time: 'Hora',
+    options: 'Opciones',
+    exportCsv: 'Exportar CSV',
+    exportPdf: 'Exportar PDF',
+    print: 'Imprimir'
   },
   fr: {
     day: 'Jour',
@@ -313,7 +334,11 @@ export const MESSAGES: Record<LocaleCode, CommonMessages> = {
     assignee: 'Responsable',
     color: 'Couleur',
     date: 'Date',
-    time: 'Heure'
+    time: 'Heure',
+    options: 'Options',
+    exportCsv: 'Exporter en CSV',
+    exportPdf: 'Exporter en PDF',
+    print: 'Imprimer'
   },
   ja: {
     day: '日',
@@ -362,7 +387,11 @@ export const MESSAGES: Record<LocaleCode, CommonMessages> = {
     assignee: '担当者',
     color: '色',
     date: '日付',
-    time: '時刻'
+    time: '時刻',
+    options: 'オプション',
+    exportCsv: 'CSV を書き出す',
+    exportPdf: 'PDF を書き出す',
+    print: '印刷'
   },
   ko: {
     day: '일',
@@ -411,7 +440,11 @@ export const MESSAGES: Record<LocaleCode, CommonMessages> = {
     assignee: '담당자',
     color: '색상',
     date: '날짜',
-    time: '시간'
+    time: '시간',
+    options: '옵션',
+    exportCsv: 'CSV 내보내기',
+    exportPdf: 'PDF 내보내기',
+    print: '인쇄'
   },
   zh: {
     day: '日',
@@ -460,7 +493,11 @@ export const MESSAGES: Record<LocaleCode, CommonMessages> = {
     assignee: '负责人',
     color: '颜色',
     date: '日期',
-    time: '时间'
+    time: '时间',
+    options: '选项',
+    exportCsv: '导出 CSV',
+    exportPdf: '导出 PDF',
+    print: '打印'
   }
 }
 
