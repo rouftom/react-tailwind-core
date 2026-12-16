@@ -49,6 +49,23 @@ export interface CommonMessages {
   more: string
   /** Ligne des événements sans `groupLabel` ni `user` (timeline). */
   ungrouped: string
+  /** Menu d'actions d'un événement. */
+  actions: string
+  /** Entrée « voir le détail » d'un menu de tâche. */
+  details: string
+  /** Valeur d'un champ vide (aucun participant, aucun groupe…). */
+  none: string
+  moreActions: string
+  edit: string
+  duplicate: string
+  delete: string
+  close: string
+  attendees: string
+  description: string
+  group: string
+  assignee: string
+  color: string
+  date: string
 }
 
 export const MESSAGES: Record<LocaleCode, CommonMessages> = {
@@ -83,7 +100,21 @@ export const MESSAGES: Record<LocaleCode, CommonMessages> = {
     noEvents: 'لا توجد أحداث',
     viewSwitcher: 'تبديل العرض',
     more: 'المزيد',
-    ungrouped: 'غير معيّن'
+    ungrouped: 'غير معيّن',
+    actions: 'إجراءات',
+    details: 'التفاصيل',
+    none: 'لا شيء',
+    moreActions: 'المزيد من الإجراءات',
+    edit: 'تعديل',
+    duplicate: 'تكرار',
+    delete: 'حذف',
+    close: 'إغلاق',
+    attendees: 'المشاركون',
+    description: 'الوصف',
+    group: 'المجموعة',
+    assignee: 'المسؤول',
+    color: 'اللون',
+    date: 'التاريخ'
   },
   de: {
     day: 'Tag',
@@ -116,7 +147,21 @@ export const MESSAGES: Record<LocaleCode, CommonMessages> = {
     noEvents: 'Keine Termine',
     viewSwitcher: 'Ansicht wechseln',
     more: 'Mehr',
-    ungrouped: 'Nicht zugewiesen'
+    details: 'Details',
+    none: 'Keine',
+    ungrouped: 'Nicht zugewiesen',
+    actions: 'Aktionen',
+    moreActions: 'Weitere Aktionen',
+    edit: 'Bearbeiten',
+    duplicate: 'Duplizieren',
+    delete: 'Löschen',
+    close: 'Schließen',
+    attendees: 'Teilnehmende',
+    description: 'Beschreibung',
+    group: 'Gruppe',
+    assignee: 'Zuständig',
+    color: 'Farbe',
+    date: 'Datum'
   },
   en: {
     day: 'Day',
@@ -148,8 +193,22 @@ export const MESSAGES: Record<LocaleCode, CommonMessages> = {
     allDay: 'All day',
     noEvents: 'No events',
     viewSwitcher: 'Switch view',
+    details: 'Details',
+    none: 'None',
     more: 'More',
-    ungrouped: 'Unassigned'
+    ungrouped: 'Unassigned',
+    actions: 'Actions',
+    moreActions: 'More actions',
+    edit: 'Edit',
+    duplicate: 'Duplicate',
+    delete: 'Delete',
+    close: 'Close',
+    attendees: 'Attendees',
+    description: 'Description',
+    group: 'Group',
+    assignee: 'Assignee',
+    color: 'Color',
+    date: 'Date'
   },
   es: {
     day: 'Día',
@@ -178,11 +237,25 @@ export const MESSAGES: Record<LocaleCode, CommonMessages> = {
     cancel: 'Cancelar',
     titleRequired: 'Se requiere un título.',
     endBeforeStart: 'El fin debe ser posterior al inicio.',
+    details: 'Detalles',
+    none: 'Ninguno',
     allDay: 'Todo el día',
     noEvents: 'Sin eventos',
     viewSwitcher: 'Cambiar vista',
     more: 'Más',
-    ungrouped: 'Sin asignar'
+    ungrouped: 'Sin asignar',
+    actions: 'Acciones',
+    moreActions: 'Más acciones',
+    edit: 'Editar',
+    duplicate: 'Duplicar',
+    delete: 'Eliminar',
+    close: 'Cerrar',
+    attendees: 'Participantes',
+    description: 'Descripción',
+    group: 'Grupo',
+    assignee: 'Responsable',
+    color: 'Color',
+    date: 'Fecha'
   },
   fr: {
     day: 'Jour',
@@ -214,8 +287,22 @@ export const MESSAGES: Record<LocaleCode, CommonMessages> = {
     allDay: 'Journée entière',
     noEvents: 'Aucun événement',
     viewSwitcher: 'Changer de vue',
+    details: 'Détail',
+    none: 'Aucun',
     more: 'Plus',
-    ungrouped: 'Non assigné'
+    ungrouped: 'Non assigné',
+    actions: 'Actions',
+    moreActions: 'Plus d’actions',
+    edit: 'Modifier',
+    duplicate: 'Dupliquer',
+    delete: 'Supprimer',
+    close: 'Fermer',
+    attendees: 'Participants',
+    description: 'Description',
+    group: 'Groupe',
+    assignee: 'Responsable',
+    color: 'Couleur',
+    date: 'Date'
   },
   ja: {
     day: '日',
@@ -241,6 +328,8 @@ export const MESSAGES: Record<LocaleCode, CommonMessages> = {
     start: '開始',
     end: '終了',
     save: '保存',
+    details: '詳細',
+    none: 'なし',
     cancel: 'キャンセル',
     titleRequired: 'タイトルは必須です。',
     endBeforeStart: '終了は開始より後にしてください。',
@@ -248,7 +337,19 @@ export const MESSAGES: Record<LocaleCode, CommonMessages> = {
     noEvents: '予定なし',
     viewSwitcher: '表示の切り替え',
     more: 'もっと見る',
-    ungrouped: '未割り当て'
+    ungrouped: '未割り当て',
+    actions: '操作',
+    moreActions: 'その他の操作',
+    edit: '編集',
+    duplicate: '複製',
+    delete: '削除',
+    close: '閉じる',
+    attendees: '参加者',
+    description: '説明',
+    group: 'グループ',
+    assignee: '担当者',
+    color: '色',
+    date: '日付'
   },
   ko: {
     day: '일',
@@ -271,6 +372,8 @@ export const MESSAGES: Record<LocaleCode, CommonMessages> = {
     createEvent: '새 일정',
     editEvent: '일정 편집',
     eventTitle: '제목',
+    details: '상세',
+    none: '없음',
     start: '시작',
     end: '종료',
     save: '저장',
@@ -281,7 +384,19 @@ export const MESSAGES: Record<LocaleCode, CommonMessages> = {
     noEvents: '일정 없음',
     viewSwitcher: '보기 전환',
     more: '더 보기',
-    ungrouped: '미지정'
+    ungrouped: '미지정',
+    actions: '작업',
+    moreActions: '추가 작업',
+    edit: '편집',
+    duplicate: '복제',
+    delete: '삭제',
+    close: '닫기',
+    attendees: '참석자',
+    description: '설명',
+    group: '그룹',
+    assignee: '담당자',
+    color: '색상',
+    date: '날짜'
   },
   zh: {
     day: '日',
@@ -307,6 +422,8 @@ export const MESSAGES: Record<LocaleCode, CommonMessages> = {
     start: '开始',
     end: '结束',
     save: '保存',
+    details: '详情',
+    none: '无',
     cancel: '取消',
     titleRequired: '需要标题。',
     endBeforeStart: '结束时间必须晚于开始时间。',
@@ -314,7 +431,19 @@ export const MESSAGES: Record<LocaleCode, CommonMessages> = {
     noEvents: '无事件',
     viewSwitcher: '切换视图',
     more: '更多',
-    ungrouped: '未分配'
+    ungrouped: '未分配',
+    actions: '操作',
+    moreActions: '更多操作',
+    edit: '编辑',
+    duplicate: '复制',
+    delete: '删除',
+    close: '关闭',
+    attendees: '参与者',
+    description: '描述',
+    group: '分组',
+    assignee: '负责人',
+    color: '颜色',
+    date: '日期'
   }
 }
 
